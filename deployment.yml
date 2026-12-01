@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: final-app-deployment
+  namespace: final-project
+  labels:
+    app: final-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: final-app
+  template:
+    metadata:
+      labels:
+        app: final-app
+    spec:
+      containers:
+      - name: final-app-container
+        image: alexiac24/containers-final-project:latest
+        imagePullPolicy: Always
+
